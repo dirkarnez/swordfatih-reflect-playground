@@ -1,0 +1,9 @@
+#!/bin/bash
+
+export PATH="/usr/local/bin:/usr/bin:/bin:/mingw64/bin" # windows, double confirmed
+export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" # linux, double confirmed
+export PATH="$PATH:$(cygpath -u $USERPROFILE)/Downloads/winlibs-x86_64-posix-seh-gcc-11.2.0-mingw-w64-9.0.0-r1/mingw64/bin"
+export PATH="$PATH:$(cygpath -u $USERPROFILE)/Downloads/cmake-3.26.1-windows-x86_64/bin"
+export PATH="$PATH:$(cygpath -u $USERPROFILE)/Downloads/python-3.10.8-amd64-portable"
+
+echo "User: $(whoami) UID: $(id -u) GID: $(id -g)"
