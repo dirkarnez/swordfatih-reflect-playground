@@ -1,9 +1,9 @@
 name: build-actions-workflow
 on:
   push:
-    # Sequence of patterns matched against refs/tags
-    tags:
-      - 'v*' # Push events to matching v*, i.e. v1.0, v20.15.10
+    # # Sequence of patterns matched against refs/tags
+    # tags:
+    #   - 'v*' # Push events to matching v*, i.e. v1.0, v20.15.10
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -21,15 +21,19 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         
-      - run: |
-          wget https://github.com/dirkarnez/msys2-portable/releases/download/v2.33.0/msys2-portable-v2.33.0-ucrt64-ucrt-x86_64.zip
+      - shell: cmd
+        run: |
+          wget https://github.com/dirkarnez/msys2-portable/releases/download/v2.33.0/msys2-portable-v2.33.0-ucrt64-ucrt-x86_64.zip &&^
+          7z.exe x msys2-portable-v2.33.0-ucrt64-ucrt-x86_64.zip -o"msys2-portable-v2.33.0-ucrt64-ucrt-x86_64"
 
-      - run: |
-          wget https://github.com/dirkarnez/reflect/releases/download/c3ee20b0dfa8d28fc8fc433edba3c2a692cfa9a90/reflect-c3ee20b0dfa8d28fc8fc433edba3c2a692cfa9a90-windows.zip
+      - shell: cmd
+        run: |
+          wget https://github.com/dirkarnez/reflect/releases/download/c3ee20b0dfa8d28fc8fc433edba3c2a692cfa9a90/reflect-c3ee20b0dfa8d28fc8fc433edba3c2a692cfa9a90-windows.zip &&^
+          7z.exe x serial-locate-v1.0.0.zip -o"reflect-c3ee20b0dfa8d28fc8fc433edba3c2a692cfa9a90-windows"
 
       - shell: cmd
         run: 
-          .\msys2_shell.cmd -defterm -here -no-start -ucrt64 -shell bash -c "./run.sh" && echo 456
+          .\msys2-portable-v2.33.0-ucrt64-ucrt-x86_64\msys2_shell.cmd -defterm -here -no-start -ucrt64 -shell bash -c "./run.sh" && echo 456
       
       - name: Archive Release
         uses: thedoctor0/zip-release@master
