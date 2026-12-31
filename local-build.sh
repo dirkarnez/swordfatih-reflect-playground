@@ -11,8 +11,8 @@ echo $PATH
 echo "User: $(whoami) UID: $(id -u) GID: $(id -g)"
 
 cmake.exe -G"MinGW Makefiles" \
--DCMAKE_BUILD_TYPE=Debug ]
--Dreflect_DIR="$(pwd)/reflect-c3ee20b0dfa8d28fc8fc433edba3c2a692cfa9a90-windows/lib/cmake/reflect" ^
+-DCMAKE_BUILD_TYPE=Debug \
+-Dreflect_DIR="$(pwd)/reflect-c3ee20b0dfa8d28fc8fc433edba3c2a692cfa9a90-windows/lib/cmake/reflect" \
 -B./cmake-build && \
 cd cmake-build && \
 cmake --build . && \
