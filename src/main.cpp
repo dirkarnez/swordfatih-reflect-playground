@@ -1,12 +1,13 @@
-#include <reflect/reflect.hpp>
-
+#include <iostream>
 #include <chrono>
 #include <cstdint>
 #include <optional>
 #include <string>
 #include <vector>
 
-#include <spdlog/spdlog.h>
+#include <reflect/reflect.hpp>
+
+// #include <spdlog/spdlog.h>
 
 enum class PostStatus : std::int32_t
 {
@@ -191,12 +192,12 @@ int main()
             reflect::where(&Comment::approved).eq(true)
         );
 
-        spdlog::info(
+        /*spdlog::info(
             "{} by {} ({} approved comments)",
             published_post.title,
             author ? author->email : "unknown",
             approved_comments
-        );
+        );*/
     }
 
     if(auto existing = users.find(ada.last_insert_id))
@@ -208,6 +209,6 @@ int main()
     if(auto saved_account = accounts.find(account.last_insert_id))
     {
         const auto account_users = accounts.has_many<User>(*saved_account, &User::account_id);
-        spdlog::info("account has {} user(s)", account_users.size());
+        /* spdlog::info("account has {} user(s)", account_users.size());*/
     }
 }
