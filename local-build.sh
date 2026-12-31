@@ -10,11 +10,11 @@ echo $PATH
 
 echo "User: $(whoami) UID: $(id -u) GID: $(id -g)"
 
-cmake.exe -G"MinGW Makefiles" ^
--DCMAKE_BUILD_TYPE=Debug ^
--Dportaudio_DIR="%DOWNLOADS_DIR_LINUX%/portaudio-v19.7.0-winlibs-x86_64-posix-seh-gcc-11.2.0-mingw-w64-9.0.0-r1/lib/cmake/portaudio" ^
--B./cmake-build &&^
-cd cmake-build &&^
-cmake --build . &&^
+cmake.exe -G"MinGW Makefiles" \
+-DCMAKE_BUILD_TYPE=Debug ]
+-Dreflect_DIR="$(pwd)/reflect-c3ee20b0dfa8d28fc8fc433edba3c2a692cfa9a90-windows/lib/cmake/reflect" ^
+-B./cmake-build && \
+cd cmake-build && \
+cmake --build . && \
 echo "Successful build"
-pause
+
