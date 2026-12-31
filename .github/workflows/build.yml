@@ -33,7 +33,7 @@ jobs:
 
       - shell: cmd
         run: 
-          .\msys2-portable-v2.33.0-ucrt64-ucrt-x86_64\msys2_shell.cmd -defterm -here -no-start -ucrt64 -shell bash -c "./run.sh" && echo 456
+          .\msys2-portable-v2.33.0-ucrt64-ucrt-x86_64\msys2_shell.cmd -defterm -here -no-start -ucrt64 -shell bash -c "./local-build.sh" && echo 456
       
       - name: Archive Release
         uses: thedoctor0/zip-release@master
