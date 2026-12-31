@@ -28,8 +28,8 @@ jobs:
 
       - shell: cmd
         run: |
-          curl https://github.com/dirkarnez/reflect/releases/download/c3ee20b0dfa8d28fc8fc433edba3c2a692cfa9a90/reflect-c3ee20b0dfa8d28fc8fc433edba3c2a692cfa9a90-windows.zip  -L -O -J &&^
-          7z.exe x serial-locate-v1.0.0.zip -o"reflect-c3ee20b0dfa8d28fc8fc433edba3c2a692cfa9a90-windows"
+          curl https://github.com/dirkarnez/reflect/releases/download/c3ee20b0dfa8d28fc8fc433edba3c2a692cfa9a90/reflect-c3ee20b0dfa8d28fc8fc433edba3c2a692cfa9a90-windows.zip -L -O -J &&^
+          7z.exe x reflect-c3ee20b0dfa8d28fc8fc433edba3c2a692cfa9a90-windows.zip -o"reflect-c3ee20b0dfa8d28fc8fc433edba3c2a692cfa9a90-windows"
 
       - shell: cmd
         run: 
