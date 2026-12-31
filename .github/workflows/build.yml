@@ -26,7 +26,9 @@ jobs:
 
       - run: |
           wget https://github.com/dirkarnez/reflect/releases/download/c3ee20b0dfa8d28fc8fc433edba3c2a692cfa9a90/reflect-c3ee20b0dfa8d28fc8fc433edba3c2a692cfa9a90-windows.zip
-      
+
+      - run: C:\msys64\msys2_shell.cmd -defterm -here -no-start -ucrt64 -shell bash -c "./script.sh"
+        
       - name: Archive Release
         uses: thedoctor0/zip-release@master
         with:
